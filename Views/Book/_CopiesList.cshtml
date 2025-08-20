@@ -1,0 +1,28 @@
+
+@model IEnumerable<BookCopy>
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">No copies yet.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+    @foreach (var c in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                @if (!string.IsNullOrWhiteSpace(c.CoverImageUrl))
+                {
+                    <img src="@c.CoverImageUrl" class="card-img-top" alt="Cover">
+                }
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Copy #@c.Id</h6>
+                    <p class="mb-1"><strong>Condition:</strong> @c.Condition</p>
+                    <p class="mb-1"><strong>Source:</strong> @c.Source</p>
+                    <p class="mb-0"><small>Added @c.AddedAt.ToLocalTime().ToString("g")</small></p>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}

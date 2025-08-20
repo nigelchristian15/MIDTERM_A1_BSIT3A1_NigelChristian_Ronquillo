@@ -1,0 +1,49 @@
+
+@model AddBookViewModel
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2>Add Book</h2>
+<hr />
+
+<form asp-action="Add" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Isbn" class="form-label"></label>
+        <input asp-for="Isbn" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="PublishedYear" class="form-label"></label>
+        <input asp-for="PublishedYear" class="form-control" />
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="AuthorName" class="form-label"></label>
+        <input asp-for="AuthorName" class="form-control" />
+        <small class="text-muted">If the author does not exist, it will be created.</small>
+        <span asp-validation-for="AuthorName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="LibraryId" class="form-label"></label>
+        <select asp-for="LibraryId" class="form-select">
+            <option value="1">Main Library</option>
+        </select>
+        <span asp-validation-for="LibraryId" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="@Url.Action("Index", "Book")" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

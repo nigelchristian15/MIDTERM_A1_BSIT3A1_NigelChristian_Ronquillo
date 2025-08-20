@@ -1,0 +1,55 @@
+
+@model IEnumerable<Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Books</h2>
+    <a class="btn btn-primary" href="/Book/Add">+ Add Book</a>
+</div>
+
+<table class="table table-striped align-middle" id="booksTable">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Library</th>
+            <th>ISBN</th>
+            <th>Copies</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr id="row-@b.Id">
+                <td><a href="@Url.Action("Details", "Book", new { id = b.Id })">@b.Title</a></td>
+                <td>@b.Author?.Name</td>
+                <td>@b.Library?.Name</td>
+                <td>@b.Isbn</td>
+                <td>@(b.Copies?.Count ?? 0)</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteBook(@b.Id)">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+function deleteBook(id) {
+    if (!confirm('Delete this book?')) return;
+    fetch(`/Book/Delete/${id}`, { method: 'DELETE', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+        .then(r => {
+            if (r.ok) {
+                document.getElementById(`row-${id}`)?.remove();
+            } else {
+                alert('Delete failed.');
+            }
+        });
+}
+</script>
+}
